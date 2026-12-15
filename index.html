@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HURR DURR DOG!!!</title>
+
+<style>
+@font-face {
+    font-family: "RealComicSans";
+    src: url("ComicSansMS.ttf") format("truetype");
+    font-weight: normal;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "RealComicSans", cursive;
+}
+
+body {
+    margin: 0;
+    background: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#start {
+    position: fixed;
+    inset: 0;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 99999;
+    font-size: 28px;
+}
+
+#start span {
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.2; }
+}
+
+#content {
+    display: none;
+    padding: 10px;
+}
+
+.rainbow {
+    font-size: 48px;
+    font-weight: bold;
+    animation: rainbow 1.5s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { color: red; }
+    16% { color: orange; }
+    32% { color: yellow; }
+    48% { color: lime; }
+    64% { color: cyan; }
+    80% { color: blue; }
+    100% { color: magenta; }
+}
+
+#dog {
+    display: block;
+    max-width: 95%;
+    height: auto;
+    margin: 20px auto;
+}
+
+.subtitle {
+    font-size: 30px;
+    animation: rainbow 1s linear infinite;
+}
+
+.popup {
+    position: fixed;
+    width: 270px;
+    max-width: calc(100vw - 20px);
+    background: #c0c0c0;
+    border: 3px outset white;
+    box-shadow: 3px 3px 0 black;
+    z-index: 1000;
+    padding: 4px;
+    text-align: left;
+}
+
+.popup-title {
+    background: navy;
+    color: white;
+    padding: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.popup-content {
+    padding: 15px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+
+.popup-content span {
+    font-size: 32px;
+}
+
+.popup button {
+    display: block;
+    margin: 0 auto 8px;
+    min-width: 70px;
+    padding: 5px;
+    background: #c0c0c0;
+    border: 2px outset white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+    <span>CLICK THE SCREEN</span>
+</div>
+
+<div id="content">
+
+    <h1 class="rainbow">HURR DURR DOG!!!</h1>
+
+    <img src="dog.gif" id="dog" alt="Hurr Durr Dog">
+
+    <h2 class="subtitle">HURRR DURRRRRRR!!!</h2>
+
+    <h2 class="rainbow">WELCOME TO HURR DURR!!!</h2>
+
+    <p>THE BEST DOG ON THE INTERNET!!!</p>
+
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+let started = false;
+
+const start = document.getElementById("start");
+const content = document.getElementById("content");
+const music = document.getElementById("music");
+
+start.addEventListener("click", function() {
+    if (started) return;
+
+    started = true;
+
+    start.style.display = "none";
+    content.style.display = "block";
+
+    music.play().catch(function(e) {
+        console.log(e);
+    });
+
+    scheduleAlert();
+});
+
+function scheduleAlert() {
+    if (!started) return;
+
+    const delay = 1000 + Math.random() * 9000;
+
+    setTimeout(function() {
+        alert("HURRR DURRR!!!");
+        scheduleAlert();
+    }, delay);
+}
+
+function createPopup() {
+    const popup = document.createElement("div");
+    popup.className = "popup";
+
+    popup.style.left =
+        Math.random() * Math.max(0, innerWidth - 290) + "px";
+
+    popup.style.top =
+        Math.random() * Math.max(0, innerHeight - 180) + "px";
+
+    popup.innerHTML = `
+        <div class="popup-title">HURR DURR</div>
+        <div class="popup-content">
+            <span>!</span>
+            HURRR DURRR!!!
+        </div>
+        <button>OK</button>
+    `;
+
+    popup.querySelector("button").onclick = function() {
+        popup.remove();
+    };
+
+    document.body.appendChild(popup);
+}
+</script>
+
+</body>
+</html>
